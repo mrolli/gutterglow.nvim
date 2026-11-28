@@ -50,6 +50,18 @@ T['modes']['switch CursorLineNr link'] = function()
   eq(link(), 'GutterglowNormal')
 end
 
+T['modes']['visual and select variants'] = function()
+  setup()
+  for _, keys in ipairs({ 'v', 'V', '<C-v>' }) do
+    child.type_keys(keys)
+    eq(link(), 'GutterglowVisual')
+    child.type_keys('<C-g>') -- toggle to select mode
+    eq(link(), 'GutterglowSelect')
+    child.type_keys('<Esc>')
+    eq(link(), 'GutterglowNormal')
+  end
+end
+
 T['modes']['terminal-normal counts as normal'] = function()
   setup()
   child.cmd('terminal')
@@ -181,6 +193,22 @@ T['lifecycle']['ColorScheme reapplies'] = function()
   child.cmd('colorscheme default')
   eq(link(), 'GutterglowNormal')
   eq(vim.tbl_isempty(hl('GutterglowInsert')), false)
+end
+
+T['lifecycle']['refresh re-reads copied groups'] = function()
+  child.api.nvim_set_hl(0, 'MyInsert', { fg = '#abcdef' })
+  setup({ modes = { insert = 'MyInsert' } })
+  child.api.nvim_set_hl(0, 'MyInsert', { fg = '#fedcba' })
+  eq(hl('GutterglowInsert').fg, 0xabcdef) -- copied, not linked
+  child.cmd('Gutterglow refresh')
+  eq(hl('GutterglowInsert').fg, 0xfedcba)
+end
+
+T['lifecycle']['refresh does nothing while disabled'] = function()
+  setup()
+  child.lua('require("gutterglow").disable()')
+  child.lua('require("gutterglow").refresh()')
+  eq(link(), nil)
 end
 
 T['lifecycle']['disable restores CursorLineNr'] = function()
