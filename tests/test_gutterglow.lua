@@ -146,4 +146,24 @@ T['lifecycle']['command toggles'] = function()
   eq(link(), 'GutterglowNormal')
 end
 
+T['lifecycle']['command rejects unknown subcommands'] = function()
+  child.lua([[
+    _G.notified = {}
+    vim.notify = function(msg, level)
+      table.insert(_G.notified, { msg = msg, level = level })
+    end
+  ]])
+  setup({ lualine = { enabled = false } })
+  child.cmd('Gutterglow foo')
+  child.cmd('Gutterglow setup')
+  local notified = child.lua_get('_G.notified')
+  eq(#notified, 2)
+  for _, n in ipairs(notified) do
+    eq(n.msg:find('unknown subcommand') ~= nil, true)
+    eq(n.level, vim.log.levels.ERROR)
+  end
+  eq(link(), 'GutterglowNormal')
+  eq(child.lua_get('require("gutterglow").config.lualine.enabled'), false)
+end
+
 return T
