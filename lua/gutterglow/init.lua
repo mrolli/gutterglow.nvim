@@ -64,7 +64,7 @@ end
 
 local function apply()
   local m = api.nvim_get_mode().mode
-  local mode = m == 'nt' and 'normal' or mode_map[m:sub(1, 1)] or 'normal'
+  local mode = mode_map[m:sub(1, 1)] or 'normal' -- `nt` (terminal normal) starts with `n`
   api.nvim_set_hl(0, 'CursorLineNr', { link = group_name(mode) })
 end
 
