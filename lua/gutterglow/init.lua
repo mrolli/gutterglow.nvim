@@ -59,7 +59,10 @@ local function configured(cfg, mode)
   if color == 'CursorLineNr' then
     return original
   end
-  return type(color) == 'string' and get_hl(color) or color
+  if type(color) == 'string' then
+    return get_hl(color)
+  end
+  return color
 end
 
 local function apply()

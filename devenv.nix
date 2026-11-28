@@ -37,6 +37,15 @@ in
       files = "\\.lua$";
     };
 
+    # Type check with the project's .luarc.json (the built-in lua-ls hook generates its own).
+    luals = {
+      enable = true;
+      name = "lua-language-server";
+      entry = "lua-language-server --check . --checklevel=Warning";
+      files = "\\.lua$|^\\.luarc\\.json$";
+      pass_filenames = false;
+    };
+
     tests = {
       enable = true;
       name = "tests";

@@ -41,10 +41,7 @@ function M.check()
     return
   end
   if not lualine.ready() then
-    health.info(
-      'lualine not set up, using configured colors',
-      'Its colors are picked up automatically once lualine is set up'
-    )
+    health.info('lualine not set up, using configured colors until it is')
     return
   end
   local colors = lualine.colors(cfg.section)
