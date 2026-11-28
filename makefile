@@ -19,4 +19,5 @@ lint:
 
 docs:
 	panvimdoc --project-name gutterglow --input-file README.md \
-		--vim-version 'Neovim >= 0.12' --no-date true --demojify true --treesitter true
+		--vim-version 'Neovim >= 0.12' --no-date true --demojify true --treesitter true \
+		--shift-heading-level-by -1
