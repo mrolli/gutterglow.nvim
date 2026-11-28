@@ -46,7 +46,7 @@ selene.toml, neovim.yml      selene config and Neovim std
 - No globals; module-local state only. Use `vim.api`, `vim.validate`, `vim.tbl_deep_extend`.
 - Annotate with LuaCATS (`---@class gutterglow.*`, `---@param`, `---@return`).
 - Format with stylua (`.stylua.toml`: 2 spaces, single quotes, width 100); lint with selene (`make lint`).
-- Tooling comes from devenv (`devenv allow` with the devenv shell hook, or `devenv shell`). It is editor-agnostic: no editor on `PATH`; the pinned Neovim is exposed only as `$NVIM_BIN` (tests) and `$NVIM_RUNTIME` (LuaLS library). Git hooks run stylua, selene, tests and vimdoc; CI runs the same hooks via `devenv shell check`.
+- Tooling comes from devenv (`devenv allow` with the devenv shell hook, or `devenv shell`). It is editor-agnostic: no editor on `PATH`; the pinned Neovim is exposed only as `$NVIM_BIN` (tests) and `$NVIM_RUNTIME` (LuaLS library). Git hooks run stylua, selene, lua-language-server (`--check`, warnings fail), tests and vimdoc; CI runs the same hooks via `devenv shell check`.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
 
 ## Testing
