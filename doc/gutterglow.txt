@@ -187,7 +187,7 @@ your own editor; any LSP client works with the bundled lua-language-server
 definitions, but it is not put on `PATH`.
 
 >sh
-    direnv allow   # or: devenv shell
+    devenv allow   # auto-activate on cd (needs `eval "$(devenv hook <shell>)"`), or: devenv shell
 <
 
 >sh
