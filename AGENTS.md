@@ -60,4 +60,5 @@ selene.toml, neovim.yml      selene config and Neovim std
 
 - `README.md` is the single source of documentation; keep its section structure.
 - `doc/gutterglow.txt` is generated from README by panvimdoc (`make docs`, git hook) and committed; CI fails if it is out of date. Never edit by hand.
+- README headings: one h1 (title, dropped in vimdoc), h2/h3 become tagged sections (`*gutterglow-<h2>*`, `*gutterglow-<h2>-<h3>*`); deeper headings get no tag, so link only to h2/h3.
 - Update README and this file when options, API or behavior change.
