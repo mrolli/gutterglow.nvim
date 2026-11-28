@@ -8,6 +8,8 @@ function M.check()
     health.error('Neovim >= 0.12 required')
   end
 
+  -- Global values on purpose: :checkhealth runs inside its own (new) window, so `vim.wo`
+  -- would report the health window. The global value is what new windows inherit.
   for _, opt in ipairs({ 'number', 'cursorline', 'termguicolors' }) do
     if vim.go[opt] then
       health.ok(("'%s' is set"):format(opt))
@@ -32,13 +34,29 @@ function M.check()
     return
   end
 
-  local has_lualine = pcall(require, 'lualine')
-  if not gutterglow.config.lualine.enabled then
+  local cfg = gutterglow.config.lualine
+  local lualine = require('gutterglow.lualine')
+  if not cfg.enabled then
     health.info('lualine integration disabled, using configured colors')
-  elseif has_lualine then
-    health.ok('lualine detected, using its mode colors')
+    return
+  end
+  if not lualine.ready() then
+    health.info(
+      'lualine not set up, using configured colors',
+      'Its colors are picked up automatically once lualine is set up'
+    )
+    return
+  end
+  local colors = lualine.colors(cfg.section)
+  if not colors then
+    health.warn('lualine theme could not be loaded, using configured colors')
+  elseif next(colors) == nil then
+    health.warn(
+      ("lualine theme has no colors for section '%s', using configured colors"):format(cfg.section),
+      'Set `lualine.section` to the section of your mode component'
+    )
   else
-    health.info('lualine not found, using configured colors')
+    health.ok(("using lualine's mode colors from section '%s'"):format(cfg.section))
   end
 end
 
