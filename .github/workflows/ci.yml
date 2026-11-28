@@ -1,47 +1,34 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
-  lint:
-    name: Stylua
+  check:
+    name: Checks (devenv)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: JohnnyMorganz/stylua-action@v4
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v16
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
-          args: --check .
+          name: devenv
+      - name: Install devenv
+        run: nix profile install nixpkgs#devenv
+      # Same hooks as local commits (stylua, selene, tests, vimdoc);
+      # fails if doc/gutterglow.txt is out of date.
+      - name: Run checks
+        run: devenv shell check
 
-  test:
-    name: Tests
+  nightly:
+    name: Tests (Neovim nightly)
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
-          version: stable
+          version: nightly
       - run: nvim --version && make test
-
-  docs:
-    name: Vimdoc
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: kdheepak/panvimdoc@main
-        with:
-          vimdoc: gutterglow
-          version: 'Neovim >= 0.12'
-          demojify: true
-          treesitter: true
-      - uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'docs: auto generate vimdoc'
-          file_pattern: doc/*.txt

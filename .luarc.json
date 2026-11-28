@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "LuaJIT",
+  "workspace.library": ["$NVIM_RUNTIME", "${3rd}/luv/library", "$MINI_TEST_PATH"],
+  "workspace.checkThirdParty": false,
+  "workspace.ignoreDir": ["deps", ".devenv", ".direnv"],
+  "diagnostics.globals": ["MiniTest"]
+}
