@@ -139,7 +139,7 @@ Notes:
 The development environment is provided by [devenv](https://devenv.sh): LuaJIT, lua-language-server, stylua, selene, panvimdoc and a pinned mini.test. Bring your own editor; any LSP client works with the bundled lua-language-server (`.luarc.json`). A pinned Neovim is used for the tests and the LuaLS type definitions, but it is not put on `PATH`.
 
 ```sh
-direnv allow   # or: devenv shell
+devenv allow   # auto-activate on cd (needs `eval "$(devenv hook <shell>)"`), or: devenv shell
 ```
 
 ```sh
