@@ -1,5 +1,5 @@
 *gutterglow.txt*
-                           For Neovim >= 0.12    Last change: 2026 November 15
+                           For Neovim >= 0.12    Last change: 2026 November 28
 
 ==============================================================================
 Table of Contents                               *gutterglow-table-of-contents*
