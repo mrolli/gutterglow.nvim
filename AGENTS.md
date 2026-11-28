@@ -12,7 +12,7 @@ Color the cursor line number (`CursorLineNr`) according to the current mode. Not
 - No runtime dependencies. lualine.nvim is optional.
 - Activation: only via `require('gutterglow').setup(opts)`. No `plugin/` autoload.
 - Color source priority per mode:
-  1. lualine theme `theme[mode][section]` (fg, bg, bold/italic from `gui`) if lualine is loaded and set up (its `lualine` augroup exists; gutterglow never requires lualine) and `lualine.enabled = true` (default).
+  1. lualine theme (`options.theme`: table, name or function returning either; loaded once per refresh) `theme[mode][section]` (fg, bg, bold/italic from `gui`) if lualine is loaded and set up (its `lualine` augroup exists; gutterglow never requires lualine) and `lualine.enabled = true` (default).
   2. `modes[mode]` from config: `nvim_set_hl()` spec or highlight group name (copied, links resolved); `'CursorLineNr'` = original snapshot. Defaults: Nvim palette, fg `NvimDarkGrey1`, bg `NvimLight{Blue,Green,Magenta,Magenta,Red,Yellow,Cyan}` for normal..terminal, bold.
 - Config merge: deep merge, except each `modes[mode]` the user sets replaces that default whole.
 - lualine fallbacks: `select` -> `visual` -> `normal`; any missing mode -> `normal`.
@@ -34,7 +34,7 @@ lua/gutterglow/lualine.lua   lualine theme lookup
 lua/gutterglow/health.lua    :checkhealth
 tests/minimal_init.lua       test bootstrap
 tests/test_gutterglow.lua    mini.test cases
-tests/fixtures/lualine/      lualine stub with a table theme
+tests/fixtures/lualine/      lualine stub (settable `theme`) and theme loader stub (counts loads)
 devenv.nix                   dev environment, git hooks, `check` script
 selene.toml, neovim.yml      selene config and Neovim std
 .luarc.json                  LuaLS config

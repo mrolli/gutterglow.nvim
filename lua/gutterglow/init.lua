@@ -50,16 +50,11 @@ local function snapshot()
   end
 end
 
+--- Color from the `modes` config.
+---@param cfg gutterglow.Config
 ---@param mode gutterglow.Mode
 ---@return vim.api.keyset.highlight
-local function resolve(mode)
-  local cfg = assert(M.config, 'gutterglow: setup() has not been called')
-  if cfg.lualine.enabled then
-    local hl = require('gutterglow.lualine').get(mode, cfg.lualine.section)
-    if hl then
-      return hl
-    end
-  end
+local function configured(cfg, mode)
   local color = cfg.modes[mode]
   if color == 'CursorLineNr' then
     return original
@@ -78,8 +73,11 @@ function M.refresh()
   if not augroup then
     return
   end
+  local cfg = assert(M.config, 'gutterglow: setup() has not been called')
+  local lualine = cfg.lualine.enabled and require('gutterglow.lualine').colors(cfg.lualine.section)
+    or {}
   for _, mode in ipairs(config.modes) do
-    api.nvim_set_hl(0, group_name(mode), resolve(mode))
+    api.nvim_set_hl(0, group_name(mode), lualine[mode] or configured(cfg, mode))
   end
   apply()
 end
