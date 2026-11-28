@@ -221,4 +221,31 @@ T['lifecycle']['command rejects unknown subcommands'] = function()
   eq(child.lua_get('require("gutterglow").config.lualine.enabled'), false)
 end
 
+T['health'] = new_set()
+
+local function checkhealth()
+  child.cmd('checkhealth gutterglow')
+  return table.concat(child.api.nvim_buf_get_lines(0, 0, -1, false), '\n')
+end
+
+T['health']['reports lualine colors in use'] = function()
+  with_lualine()
+  setup()
+  eq(checkhealth():find("OK using lualine's mode colors from section 'a'", 1, true) ~= nil, true)
+end
+
+T['health']['warns if the section has no colors'] = function()
+  with_lualine()
+  setup({ lualine = { section = 'b' } })
+  local out = checkhealth()
+  eq(out:find("WARNING lualine theme has no colors for section 'b'", 1, true) ~= nil, true)
+end
+
+T['health']['does not load lualine'] = function()
+  add_lualine()
+  setup()
+  eq(checkhealth():find('lualine not set up', 1, true) ~= nil, true)
+  eq(child.lua_get('package.loaded.lualine'), vim.NIL)
+end
+
 return T

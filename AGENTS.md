@@ -23,7 +23,7 @@ Color the cursor line number (`CursorLineNr`) according to the current mode. Not
   - Colors are re-resolved on enable and `ColorScheme`. If lualine is not set up at enable, a `SafeState` autocmd re-resolves once it is, then deletes itself.
 - Mode mapping (first char of `nvim_get_mode().mode`): `n` normal (incl. `nt`, `no`), `i` insert, `v V ^V` visual, `s S ^S` select, `R` replace, `c` command, `t` terminal, else normal.
 - Public API: `setup`, `enable`, `disable`, `toggle`, `refresh`; command `:Gutterglow {enable|disable|toggle|refresh}`.
-- Health: `:checkhealth gutterglow` checks options, setup and lualine state.
+- Health: `:checkhealth gutterglow` checks options (global values; the check runs in its own window), setup and lualine state (set up, theme loads, section has colors) without loading lualine.
 
 ## Layout
 
