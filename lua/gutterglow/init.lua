@@ -97,12 +97,21 @@ function M.enable()
       M.refresh()
     end,
   })
-  if vim.v.vim_did_enter == 0 then
-    -- lualine may be configured after us
-    api.nvim_create_autocmd('VimEnter', { group = augroup, once = true, callback = M.refresh })
-  end
   snapshot()
   M.refresh()
+  local lualine = require('gutterglow.lualine')
+  if M.config.lualine.enabled and not lualine.ready() then
+    -- lualine may be set up after us (e.g. lazy-loaded): re-read its colors once it is
+    api.nvim_create_autocmd('SafeState', {
+      group = augroup,
+      callback = function()
+        if lualine.ready() then
+          M.refresh()
+          return true -- delete this autocmd
+        end
+      end,
+    })
+  end
 end
 
 function M.disable()

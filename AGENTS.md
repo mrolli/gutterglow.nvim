@@ -12,7 +12,7 @@ Color the cursor line number (`CursorLineNr`) according to the current mode. Not
 - No runtime dependencies. lualine.nvim is optional.
 - Activation: only via `require('gutterglow').setup(opts)`. No `plugin/` autoload.
 - Color source priority per mode:
-  1. lualine theme `theme[mode][section]` (fg, bg, bold/italic from `gui`) if lualine loads and `lualine.enabled = true` (default).
+  1. lualine theme `theme[mode][section]` (fg, bg, bold/italic from `gui`) if lualine is loaded and set up (its `lualine` augroup exists; gutterglow never requires lualine) and `lualine.enabled = true` (default).
   2. `modes[mode]` from config: `nvim_set_hl()` spec or highlight group name (copied, links resolved); `'CursorLineNr'` = original snapshot. Defaults: Nvim palette, fg `NvimDarkGrey1`, bg `NvimLight{Blue,Green,Magenta,Magenta,Red,Yellow,Cyan}` for normal..terminal, bold.
 - Config merge: deep merge, except each `modes[mode]` the user sets replaces that default whole.
 - lualine fallbacks: `select` -> `visual` -> `normal`; any missing mode -> `normal`.
@@ -20,7 +20,7 @@ Color the cursor line number (`CursorLineNr`) according to the current mode. Not
   - One group per mode: `Gutterglow<Mode>` (e.g. `GutterglowInsert`), always redefined from the resolved source.
   - `CursorLineNr` is linked to the current mode's group on `ModeChanged`.
   - The original `CursorLineNr` is snapshotted on enable and `ColorScheme`; `disable()` restores it.
-  - Colors are re-resolved on enable, `VimEnter` (lualine may be set up later) and `ColorScheme`.
+  - Colors are re-resolved on enable and `ColorScheme`. If lualine is not set up at enable, a `SafeState` autocmd re-resolves once it is, then deletes itself.
 - Mode mapping (first char of `nvim_get_mode().mode`): `n`/`nt` normal, `i` insert, `v V ^V` visual, `s S ^S` select, `R` replace, `c` command, `t` terminal, else normal.
 - Public API: `setup`, `enable`, `disable`, `toggle`, `refresh`; command `:Gutterglow {enable|disable|toggle|refresh}`.
 - Health: `:checkhealth gutterglow` checks options, setup and lualine state.

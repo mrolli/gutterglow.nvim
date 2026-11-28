@@ -86,7 +86,7 @@ require('gutterglow').setup({
 
 ### Color priority
 
-1. lualine mode colors, if lualine is available and `lualine.enabled = true`
+1. lualine mode colors, if lualine is set up and `lualine.enabled = true`
 2. `modes` from your configuration
 
 ### Modes
@@ -126,7 +126,7 @@ Notes:
 
 - Select mode uses lualine's `visual` colors, just like lualine does; modes missing from the theme fall back to `normal`.
 - If your mode component lives in another section, set `lualine.section`, e.g. `'b'`.
-- Colors are read on setup, `VimEnter` and `ColorScheme`. If you change lualine's theme at runtime, run `:Gutterglow refresh`.
+- Colors are read on setup and `ColorScheme`, and once more when lualine is set up after gutterglow (e.g. lazy-loaded); the load order does not matter. gutterglow never loads lualine itself. If you change lualine's theme at runtime, run `:Gutterglow refresh`.
 
 ## Issues with other plugins
 
