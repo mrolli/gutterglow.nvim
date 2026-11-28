@@ -1,3 +1,12 @@
 deps/
 .repro/
 doc/tags
+
+# devenv
+.devenv*
+.direnv/
+.pre-commit-config.yaml
+devenv.local.nix
+
+# Claude Code
+.claude/settings.local.json

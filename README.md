@@ -136,11 +136,21 @@ Notes:
 
 ## Development
 
+The development environment is provided by [devenv](https://devenv.sh): LuaJIT, lua-language-server, stylua, selene, panvimdoc and a pinned mini.test. Bring your own editor; any LSP client works with the bundled lua-language-server (`.luarc.json`). A pinned Neovim is used for the tests and the LuaLS type definitions, but it is not put on `PATH`.
+
 ```sh
-make test   # run tests headless (mini.test is cloned into deps/)
-make fmt    # format with stylua
-make lint   # check formatting
+direnv allow   # or: devenv shell
 ```
 
+```sh
+make test   # run tests headless
+make fmt    # format with stylua
+make lint   # check formatting (stylua) and lint (selene)
+make docs   # regenerate doc/gutterglow.txt from this README
+check       # run all git hooks on all files, as CI does
+```
+
+- Git hooks (installed by devenv) run stylua, selene, the tests and `make docs` on commit. A commit that leaves `doc/gutterglow.txt` out of date is rejected; stage the regenerated file and commit again.
+- Without devenv, `make test` uses `nvim` from `PATH` and clones mini.test into `deps/`.
 - See [AGENTS.md](AGENTS.md) for specification and conventions.
-- `doc/gutterglow.txt` is generated from this README by CI ([panvimdoc](https://github.com/kdheepak/panvimdoc)); do not edit it by hand.
+- `doc/gutterglow.txt` is generated from this README with [panvimdoc](https://github.com/kdheepak/panvimdoc); do not edit it by hand.

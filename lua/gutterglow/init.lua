@@ -53,7 +53,7 @@ end
 ---@param mode gutterglow.Mode
 ---@return vim.api.keyset.highlight
 local function resolve(mode)
-  local cfg = assert(M.config)
+  local cfg = assert(M.config, 'gutterglow: setup() has not been called')
   if cfg.lualine.enabled then
     local hl = require('gutterglow.lualine').get(mode, cfg.lualine.section)
     if hl then
