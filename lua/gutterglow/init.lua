@@ -28,6 +28,9 @@ local mode_map = {
   t = 'terminal',
 }
 
+--- Subcommands of `:Gutterglow`.
+local commands = { 'enable', 'disable', 'toggle', 'refresh' }
+
 ---@param mode gutterglow.Mode
 ---@return string
 local function group_name(mode)
@@ -123,12 +126,17 @@ end
 function M.setup(opts)
   M.config = config.merge(opts)
   api.nvim_create_user_command('Gutterglow', function(args)
-    M[args.fargs[1]]()
+    local name = args.fargs[1]
+    if not vim.list_contains(commands, name) then
+      vim.notify(('gutterglow: unknown subcommand %q'):format(name), vim.log.levels.ERROR)
+      return
+    end
+    M[name]()
   end, {
     nargs = 1,
     desc = 'Gutterglow: enable, disable, toggle or refresh',
     complete = function()
-      return { 'enable', 'disable', 'toggle', 'refresh' }
+      return commands
     end,
   })
   M.disable()
