@@ -1,12 +1,19 @@
 local M = {}
 
+--- Whether lualine is loaded and set up. Never loads lualine itself: under lazy-loading
+--- plugin managers a `require` would load it early, before the user's `setup()`.
+---@return boolean
+function M.ready()
+  -- lualine's setup() creates the `lualine` augroup
+  return package.loaded.lualine ~= nil and vim.fn.exists('#lualine') == 1
+end
+
 ---@return table? theme
 local function theme()
-  local ok, lualine = pcall(require, 'lualine')
-  if not ok then
+  if not M.ready() then
     return nil
   end
-  local t = lualine.get_config().options.theme
+  local t = package.loaded.lualine.get_config().options.theme
   if type(t) == 'table' then
     return t
   end

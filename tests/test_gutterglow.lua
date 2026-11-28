@@ -16,8 +16,13 @@ local function setup(opts)
   child.lua('require("gutterglow").setup(...)', { opts or {} })
 end
 
-local function with_lualine()
+local function add_lualine()
   child.lua('vim.opt.runtimepath:prepend(vim.fn.getcwd() .. "/tests/fixtures/lualine")')
+end
+
+local function with_lualine()
+  add_lualine()
+  child.lua('require("lualine").setup()')
 end
 
 local function link()
@@ -111,6 +116,23 @@ T['lualine']['missing mode falls back to normal'] = function()
   with_lualine()
   setup()
   eq(hl('GutterglowTerminal').bg, 2)
+end
+
+T['lualine']['is picked up when set up later'] = function()
+  setup()
+  eq(hl('GutterglowInsert').bg, 11794112) -- NvimLightGreen from config
+  with_lualine()
+  child.type_keys('<Ignore>') -- let Neovim become idle (SafeState)
+  eq(hl('GutterglowInsert').bg, 4)
+end
+
+T['lualine']['is not loaded or used before its setup()'] = function()
+  add_lualine()
+  setup()
+  eq(child.lua_get('package.loaded.lualine'), vim.NIL)
+  child.lua('require("lualine")')
+  child.type_keys('<Ignore>')
+  eq(hl('GutterglowInsert').bg, 11794112)
 end
 
 T['lualine']['can be disabled'] = function()
