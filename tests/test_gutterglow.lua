@@ -135,6 +135,29 @@ T['lualine']['is not loaded or used before its setup()'] = function()
   eq(hl('GutterglowInsert').bg, 11794112)
 end
 
+T['lualine']['loads a named theme once per refresh'] = function()
+  with_lualine()
+  child.lua('require("lualine").theme = "stub"')
+  setup()
+  local loads = 'require("lualine.utils.loader").loads'
+  eq(child.lua_get(loads), 1)
+  eq(hl('GutterglowInsert').bg, 8) -- missing mode falls back to normal
+  child.lua('require("gutterglow").refresh()')
+  eq(child.lua_get(loads), 2)
+end
+
+T['lualine']['accepts a theme function'] = function()
+  with_lualine()
+  child.lua([[require('lualine').theme = function()
+    return { insert = { a = { bg = '#000009' } } }
+  end]])
+  setup()
+  eq(hl('GutterglowInsert').bg, 9)
+  child.lua('require("lualine").theme = function() return "stub" end')
+  child.lua('require("gutterglow").refresh()')
+  eq(hl('GutterglowInsert').bg, 8)
+end
+
 T['lualine']['can be disabled'] = function()
   with_lualine()
   setup({ lualine = { enabled = false }, modes = { insert = { fg = '#123456' } } })
