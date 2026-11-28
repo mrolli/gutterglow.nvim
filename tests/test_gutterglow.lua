@@ -50,6 +50,16 @@ T['modes']['switch CursorLineNr link'] = function()
   eq(link(), 'GutterglowNormal')
 end
 
+T['modes']['terminal-normal counts as normal'] = function()
+  setup()
+  child.cmd('terminal')
+  child.type_keys('i')
+  eq(link(), 'GutterglowTerminal')
+  child.type_keys([[<C-\><C-n>]])
+  eq(child.api.nvim_get_mode().mode, 'nt')
+  eq(link(), 'GutterglowNormal')
+end
+
 T['modes']['change the rendered line number'] = function()
   setup({ modes = { insert = { fg = '#ff0000', bg = '#00ff00' } } })
   local normal = child.fn.screenattr(1, 1)
